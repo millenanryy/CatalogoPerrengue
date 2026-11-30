@@ -381,10 +381,12 @@ document.addEventListener('DOMContentLoaded', function () {
   // As abas aparecem duas vezes: no topo do catálogo e no fim da lista.
   // Cada grupo tem a sua própria navegação por setas, e o estado fica igual
   // nos dois, então clicar embaixo reflete em cima e vice-versa.
-  // O grupo .tabs--cores é o subfiltro de cores da aba Brincos e tem navegação própria.
+  // Os grupos .tabs--cores são subfiltros de cores e têm navegação própria.
   const tabGroups = Array.prototype.slice.call(document.querySelectorAll('.tabs:not(.tabs--cores)'));
-  const colorTabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-color-filter]'));
-  const colorFilterBar = document.getElementById('filtro-cores');
+  const colorFilterBars = {
+    aneis: document.getElementById('filtro-cores-aneis'),
+    brincos: document.getElementById('filtro-cores'),
+  };
   // "coloridos" agrupa os data-color vermelho, marrom, branco e preto.
   const colorGroups = { coloridos: ['vermelho', 'marrom', 'branco', 'preto', 'verde'] };
   let currentFilter = 'todos';
@@ -394,16 +396,19 @@ document.addEventListener('DOMContentLoaded', function () {
   function getMatchingCards(filter, color) {
     return cards.filter(function (card) {
       const matchesCategory = filter === 'todos' || card.dataset.category === filter;
-      const group = colorGroups[color];
-      const matchesColor = filter !== 'brincos' || !color || color === 'todos' ||
+      const hasColorFilter = Boolean(colorFilterBars[filter]);
+      const group = filter === 'brincos' ? colorGroups[color] : null;
+      const matchesColor = !hasColorFilter || !color || color === 'todos' ||
         card.dataset.color === color ||
         (group ? group.indexOf(card.dataset.color) !== -1 : false);
       return matchesCategory && matchesColor;
     });
   }
 
-  function updateColorTabs(color) {
-    colorTabs.forEach(function (tab) {
+  function updateColorTabs(color, filter) {
+    const bar = colorFilterBars[filter];
+    if (!bar) return;
+    bar.querySelectorAll('.tab[data-color-filter]').forEach(function (tab) {
       const isActive = tab.dataset.colorFilter === color;
       tab.classList.toggle('is-active', isActive);
       tab.setAttribute('aria-selected', String(isActive));
@@ -411,9 +416,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // O subfiltro de cores só faz sentido dentro da aba Brincos.
+  // Mostra o subfiltro de cor correspondente à categoria selecionada.
   function updateColorBar(filter) {
-    if (colorFilterBar) colorFilterBar.hidden = filter !== 'brincos';
+    Object.keys(colorFilterBars).forEach(function (category) {
+      const bar = colorFilterBars[category];
+      if (bar) bar.hidden = category !== filter;
+    });
   }
 
   function updateTabs(filter) {
@@ -525,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function () {
     currentPageSize = pageSize;
     updateTabs(filter);
     updateColorBar(filter);
-    updateColorTabs(currentColor);
+    updateColorTabs(currentColor, filter);
     renderPagination(totalPages, safePage);
   }
 
@@ -578,15 +586,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Subfiltro de cores da aba Brincos. Como os cards de brincos já estão
-  // ordenados por preço no HTML e o filtro preserva a ordem do DOM, tanto
-  // "todos" quanto cada cor exibem as peças do menor para o maior preço.
-  if (colorFilterBar) {
-    const groupColorTabs = Array.prototype.slice.call(colorFilterBar.querySelectorAll('.tab[data-color-filter]'));
+  // Cada categoria com filtro de cor mantém o mesmo comportamento de teclado.
+  Object.keys(colorFilterBars).forEach(function (filter) {
+    const bar = colorFilterBars[filter];
+    if (!bar) return;
+    const groupColorTabs = Array.prototype.slice.call(bar.querySelectorAll('.tab[data-color-filter]'));
 
     function activateColorTab(selectedTab) {
       currentColor = selectedTab.dataset.colorFilter;
-      renderCatalog(currentFilter, 1);
+      renderCatalog(filter, 1);
     }
 
     groupColorTabs.forEach(function (tab, index) {
@@ -607,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
     });
-  }
+  });
 
   var initialTab = tabs.filter(function (tab) { return tab.classList.contains('is-active'); })[0] || tabs[0];
   if (initialTab) renderCatalog(initialTab.dataset.filter, 1);

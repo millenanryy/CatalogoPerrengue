@@ -17,7 +17,7 @@
 
   <!-- Habilita animações somente quando o JavaScript está disponível -->
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=32">
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
@@ -170,8 +170,8 @@
          Para duplicar um produto: copie um <article class="product-card">,
          troque data-product, data-category, imagem, texto e preço.
          As categorias sem peças usam .coming-soon com "Novidades em breve".
-         O link do WhatsApp é gerado automaticamente pelo JS a partir de
-         data-product (e já vem pronto no HTML para quem estiver sem JS).
+         O carrinho usa data-product e os preços do card para montar o pedido
+         que o cliente poderá enviar pelo WhatsApp.
          ================================================================ -->
     <section class="section catalog" id="catalogo" aria-labelledby="catalogo-title">
       <div class="container">
@@ -189,6 +189,13 @@
             <button class="tab" type="button" role="tab" id="tab-colares" aria-controls="grade-produtos" aria-selected="false" data-filter="colares" tabindex="-1">Colares</button>
             <button class="tab" type="button" role="tab" id="tab-conjuntos" aria-controls="grade-produtos" aria-selected="false" data-filter="conjuntos" tabindex="-1">Conjuntos</button>
             <button class="tab" type="button" role="tab" id="tab-pulseiras" aria-controls="grade-produtos" aria-selected="false" data-filter="pulseiras" tabindex="-1">Pulseiras</button>
+          </div>
+          <div class="tabs tabs--cores" id="filtro-cores" role="tablist" aria-label="Filtrar brincos por cor" hidden>
+            <button class="tab is-active" type="button" role="tab" id="cor-todos" aria-selected="true" data-color-filter="todos" tabindex="0">Todos</button>
+            <button class="tab" type="button" role="tab" id="cor-dourado" aria-selected="false" data-color-filter="dourado" tabindex="-1">Dourado</button>
+            <button class="tab" type="button" role="tab" id="cor-prata" aria-selected="false" data-color-filter="prata" tabindex="-1">Prata</button>
+            <button class="tab" type="button" role="tab" id="cor-perola" aria-selected="false" data-color-filter="perola" tabindex="-1">Pérola</button>
+            <button class="tab" type="button" role="tab" id="cor-coloridos" aria-selected="false" data-color-filter="coloridos" tabindex="-1">Coloridos</button>
           </div>
         </div>
 
@@ -209,14 +216,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Banda Dourada</h3>
-              <p class="product-card__desc">Faixa marcante em dourado com acabamento polido e muita personalidade.</p>
+              <p class="product-card__desc">Banda larga e lisa, com linhas simples que se destacam na mão.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Banda%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Banda Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Banda Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 02 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Espiral Dourada">
@@ -225,14 +231,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Espiral Dourada</h3>
-              <p class="product-card__desc">Espiral que concentra brilho e vira o detalhe principal do look.</p>
+              <p class="product-card__desc">Uma espiral compacta traz movimento ao desenho.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Espiral%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Espiral Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Espiral Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 03 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Duas Voltas">
@@ -241,14 +246,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Duas Voltas</h3>
-              <p class="product-card__desc">Duas faixas sobrepostas para compor com discretos toques de cor.</p>
+              <p class="product-card__desc">Duas faixas sobrepostas formam um visual em camadas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Duas%20Voltas%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Duas Voltas" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Duas Voltas">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 04 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Pérola Encantada">
@@ -257,14 +261,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Pérola Encantada</h3>
-              <p class="product-card__desc">Pérola central rodeada de detalhes dourados.</p>
+              <p class="product-card__desc">Pérola central cercada por pequenos detalhes metálicos.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20P%C3%A9rola%20Encantada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Pérola Encantada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Pérola Encantada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 05 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="aneis" data-product="Anel Folhas Douradas">
@@ -274,14 +277,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Folhas Douradas</h3>
-              <p class="product-card__desc">Folhas delicadas que envolvem o dedo com um charme natural.</p>
+              <p class="product-card__desc">Folhas delicadas percorrem o aro em um desenho natural.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
                 <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 06 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Martelado">
@@ -290,14 +292,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Martelado</h3>
-              <p class="product-card__desc">Textura martelada que reflete a luz e dá presença ao visual.</p>
+              <p class="product-card__desc">O acabamento martelado cria textura e reflexos sutis.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Martelado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Martelado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Martelado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 07 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Órbita">
@@ -306,30 +307,28 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Órbita</h3>
-              <p class="product-card__desc">Curva ovalada e discreta que abraça o dedo com leveza.</p>
+              <p class="product-card__desc">Aro ovalado de perfil discreto, fácil de combinar.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20%C3%93rbita%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Órbita" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Órbita">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 08 -->
 
-          <article class="product-card reveal" data-category="aneis" data-product="Anel Textura">
+          <article class="product-card reveal" data-category="aneis" data-product="Anel Texturizado">
             <div class="product-card__image">
               <img loading="lazy" decoding="async" src="assets/img/anel-textura.webp?v=25" alt="Anel dourado de banda larga com textura trabalhada" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Anel Textura</h3>
-              <p class="product-card__desc">Banda larga com textura que reflete a luz em cada detalhe.</p>
+              <h3>Anel Texturizado</h3>
+              <p class="product-card__desc">Banda larga com relevo marcado por toda a superfície.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Textura%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Textura" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Texturizado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 09 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Abraço">
@@ -338,14 +337,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Abraço</h3>
-              <p class="product-card__desc">Formato orgânico que envolve o dedo como um abraço.</p>
+              <p class="product-card__desc">Desenho orgânico que envolve o dedo em uma curva contínua.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Abra%C3%A7o%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Abraço" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Abraço">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 10 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Três Aros">
@@ -354,14 +352,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Três Aros</h3>
-              <p class="product-card__desc">Três aros sobrepostos que criam movimento e brilho.</p>
+              <p class="product-card__desc">Três aros sobrepostos compõem uma peça com movimento.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Tr%C3%AAs%20Aros%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Três Aros" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Três Aros">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 11 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Laço">
@@ -370,14 +367,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Laço</h3>
-              <p class="product-card__desc">Traços orgânicos que se cruzam como um laço delicado.</p>
+              <p class="product-card__desc">Linhas cruzadas desenham um laço leve e atual.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20La%C3%A7o%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Laço" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Laço">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 12 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Pérola Barroca">
@@ -386,14 +382,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Pérola Barroca</h3>
-              <p class="product-card__desc">Moldura dourada emoldura uma pérola barroca de brilho único.</p>
+              <p class="product-card__desc">Pérola barroca em uma moldura metálica delicada.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20P%C3%A9rola%20Barroca%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Pérola Barroca" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Pérola Barroca">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 13 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Espiral Tripla">
@@ -402,14 +397,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Espiral Tripla</h3>
-              <p class="product-card__desc">Três fios em espiral que se encontram em um só gesto.</p>
+              <p class="product-card__desc">Três espirais se encontram em um único desenho.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Espiral%20Tripla%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Espiral Tripla" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Espiral Tripla">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 14 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Onda Suave">
@@ -418,14 +412,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Onda Suave</h3>
-              <p class="product-card__desc">Linha ondulada suave, perfeita para compor camadas.</p>
+              <p class="product-card__desc">Curva ondulada de perfil leve, para usar só ou em composição.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Onda%20Suave%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Onda Suave" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Onda Suave">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 15 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Estrela do Mar">
@@ -434,14 +427,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Estrela do Mar</h3>
-              <p class="product-card__desc">Uma estrela do mar para um toque de verão em qualquer dia.</p>
+              <p class="product-card__desc">Estrela-do-mar com inspiração à beira-mar.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Estrela%20do%20Mar%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Estrela do Mar" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Estrela do Mar">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 16 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Faixa Larga">
@@ -450,14 +442,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Faixa Larga</h3>
-              <p class="product-card__desc">Faixa larga com frisos que dão presença ao visual.</p>
+              <p class="product-card__desc">Faixa larga com frisos que ressaltam o formato.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Faixa%20Larga%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Faixa Larga" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Faixa Larga">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 17 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Fio Enrolado">
@@ -466,14 +457,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Fio Enrolado</h3>
-              <p class="product-card__desc">Fio enrolado em voltas sobrepostas com muito movimento.</p>
+              <p class="product-card__desc">Fios sobrepostos formam uma espiral com movimento.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Fio%20Enrolado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Fio Enrolado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Fio Enrolado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 18 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Retângulo">
@@ -482,14 +472,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Retângulo</h3>
-              <p class="product-card__desc">Formato retangular de cantos suaves, em prata cheia de brilho.</p>
+              <p class="product-card__desc">Topo retangular de cantos suaves e acabamento prateado.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Ret%C3%A2ngulo%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Retângulo" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Retângulo">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 19 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="aneis" data-product="Anel Gota Pontilhada">
@@ -499,14 +488,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Gota Pontilhada</h3>
-              <p class="product-card__desc">Gota recortada em prata com pontos que acompanham a curva.</p>
+              <p class="product-card__desc">Gota vazada com pontos que acompanham o contorno.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
                 <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 20 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Borda Ondulada">
@@ -515,14 +503,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Borda Ondulada</h3>
-              <p class="product-card__desc">Borda ondulada em prata que desenha um brilho diferente.</p>
+              <p class="product-card__desc">A borda ondulada acompanha o formato do aro.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Borda%20Ondulada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Borda Ondulada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Borda Ondulada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 21 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Gota Aberta">
@@ -531,62 +518,58 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Gota Aberta</h3>
-              <p class="product-card__desc">Gota de linha ampla e aberta, leve no dedo e no olhar.</p>
+              <p class="product-card__desc">Desenho aberto em forma de gota, com linhas amplas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Gota%20Aberta%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Gota Aberta" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Gota Aberta">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 22 -->
 
-          <article class="product-card reveal" data-category="aneis" data-product="Anel Mola">
+          <article class="product-card reveal" data-category="aneis" data-product="Anel Espiral Alto">
             <div class="product-card__image">
               <img loading="lazy" decoding="async" src="assets/img/anel-mola.webp?v=25" alt="Anel prateado em espiral alta de arame torcido" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Anel Mola</h3>
-              <p class="product-card__desc">Espiral alta que lembra uma mola e vira destaque na mão.</p>
+              <h3>Anel Espiral Alto</h3>
+              <p class="product-card__desc">Espiral alta que envolve o dedo em voltas marcantes.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Mola%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Mola" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Espiral Alto">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 23 -->
 
-          <article class="product-card reveal" data-category="aneis" data-product="Anel Curva S">
+          <article class="product-card reveal" data-category="aneis" data-product="Anel em S">
             <div class="product-card__image">
               <img loading="lazy" decoding="async" src="assets/img/anel-curva-s.webp?v=25" alt="Anel prateado com aro em curva no formato S" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Anel Curva S</h3>
-              <p class="product-card__desc">Curva em S que atravessa o dedo com elegância.</p>
+              <h3>Anel em S</h3>
+              <p class="product-card__desc">Linha em S que cruza o aro com leveza.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Curva%20S%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Curva S" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel em S">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 24 -->
 
-          <article class="product-card reveal" data-category="aneis" data-product="Anel Óvalo">
+          <article class="product-card reveal" data-category="aneis" data-product="Anel Oval Texturizado">
             <div class="product-card__image">
               <img loading="lazy" decoding="async" src="assets/img/anel-ovalo.webp?v=25" alt="Anel prateado de topo ovalado com textura quadriculada" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Anel Óvalo</h3>
-              <p class="product-card__desc">Topo ovalado com textura de grade para um brilho moderno.</p>
+              <h3>Anel Oval Texturizado</h3>
+              <p class="product-card__desc">Topo oval com textura quadriculada e acabamento polido.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20%C3%93valo%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Óvalo" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Oval Texturizado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 25 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Cúpula">
@@ -595,14 +578,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Cúpula</h3>
-              <p class="product-card__desc">Forma abaulada e facetada que reflete a luz por todos os lados.</p>
+              <p class="product-card__desc">Cúpula facetada que reflete a luz em diferentes ângulos.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20C%C3%BApula%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Cúpula" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Cúpula">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 26 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Chapa Oval">
@@ -611,14 +593,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Chapa Oval</h3>
-              <p class="product-card__desc">Chapa larga de prata com centro ovalado e acabamento liso.</p>
+              <p class="product-card__desc">Chapa ampla com centro oval e superfície lisa.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Chapa%20Oval%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Chapa Oval" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Chapa Oval">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 27 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Placa">
@@ -627,14 +608,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Placa</h3>
-              <p class="product-card__desc">Placa reta e polida, minimalista e marcante ao mesmo tempo.</p>
+              <p class="product-card__desc">Placa reta e polida, de linhas minimalistas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Placa%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Placa" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Placa">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 28 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Onda Aberta">
@@ -643,14 +623,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Onda Aberta</h3>
-              <p class="product-card__desc">Dupla de anéis de design aberto com curva ondulada que brilha sem exageros.</p>
+              <p class="product-card__desc">Duas peças abertas com curvas onduladas para compor juntas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Onda%20Aberta%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Onda Aberta" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Onda Aberta">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 29 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Coroa Dourada">
@@ -659,14 +638,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Coroa Dourada</h3>
-              <p class="product-card__desc">Dupla de pequenas coroas douradas para um toque de realeza no dia a dia.</p>
+              <p class="product-card__desc">Par de anéis em formato de coroa com detalhes dourados.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Coroa%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Coroa Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Coroa Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 30 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Fluxo Dourado">
@@ -675,14 +653,13 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Fluxo Dourado</h3>
-              <p class="product-card__desc">Dupla de curvas simples e elegantes que envolvem o dedo com leveza.</p>
+              <p class="product-card__desc">Duas curvas abertas se cruzam em um desenho leve.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Fluxo%20Dourado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Fluxo Dourado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Fluxo Dourado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 31 -->
 
           <article class="product-card reveal" data-category="aneis" data-product="Anel Trança Dourada">
@@ -691,338 +668,149 @@
             </div>
             <div class="product-card__body">
               <h3>Anel Trança Dourada</h3>
-              <p class="product-card__desc">Dupla de fios entrelaçados que criam movimento e brilho em cada volta.</p>
+              <p class="product-card__desc">Fios entrelaçados formam uma trança de linhas contínuas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Anel%20Tran%C3%A7a%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Anel Trança Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Anel Trança Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 32 -->
 
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Abacaxi Pérola">
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Botão Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-botao-dourado.webp?v=28" alt="Par de brincos botão pequenos em vermelho com topo dourado brilhante sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Botão Dourado</h3>
+              <p class="product-card__desc">Botão pequeno com centro dourado e contorno vermelho.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 10,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Botão Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 33 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Mini Flor Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-mini-flor-dourada.webp?v=28" alt="Par de brincos botão redondos dourados com relevo de flor sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Mini Flor Dourada</h3>
+              <p class="product-card__desc">Mini flor em relevo, com pétalas bem definidas.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 10,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Mini Flor Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 34 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Redondo Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-redondo-dourado.webp?v=28" alt="Par de brincos redondos dourados com aro vermelho e centro perolado claro sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Redondo Dourado</h3>
+              <p class="product-card__desc">Formato redondo com aro vermelho e centro perolado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 10,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Redondo Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 35 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Gota Bicolor">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-bicolor.webp?v=28" alt="Par de brincos em formato de gota bicolor, metade clara e metade âmbar, com contorno metálico sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Gota Bicolor</h3>
+              <p class="product-card__desc">Gota bicolor com contorno metálico.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 10,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Gota Bicolor">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 36 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Oval Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-oval-marrom.webp?v=28" alt="Par de brincos ovais em tom âmbar-marrom com contorno metálico claro sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Oval Marrom</h3>
+              <p class="product-card__desc">Formato oval em tons de âmbar e marrom, com contorno claro.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 10,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Oval Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 37 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Abacaxi de Pérolas">
             <div class="product-card__image">
               <img loading="lazy" decoding="async" src="assets/img/brinco-abacaxi-perola.webp?v=27" alt="Par de brincos em formato de abacaxi com corpo de pequenas pérolas e coroa sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Abacaxi Pérola</h3>
-              <p class="product-card__desc">Abacaxi de pérolas que traz leveza e um charme divertido.</p>
+              <h3>Brinco Abacaxi de Pérolas</h3>
+              <p class="product-card__desc">Abacaxi formado por pérolas, em um desenho divertido.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Abacaxi%20P%C3%A9rola%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Abacaxi Pérola" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Abacaxi de Pérolas">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 33 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Losango Pérola Dourado">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-losango-perola-dourado.webp?v=27" alt="Par de brincos dourados em formato de losango com centro liso claro e borda cravejada sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Losango Pérola Dourado</h3>
-              <p class="product-card__desc">Losango de centro liso com borda cravejada para o dia a dia com brilho.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Losango%20P%C3%A9rola%20Dourado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Losango Pérola Dourado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 34 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Letras Pérola Dourada">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-letras-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de letras com pequenas pérolas e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Letras Pérola Dourada</h3>
-              <p class="product-card__desc">Letras de pérolas com pingente grande para um estilo moderno e divertido.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Letras%20P%C3%A9rola%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Letras Pérola Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 35 -->
-
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="dourado" data-product="Brinco Flor Pérola Dourada">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de flor com pérola central e bordas cravejadas sobre cartão verde" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Flor Pérola Dourada</h3>
-              <p class="product-card__desc">Flor delicada com pérola central para um toque romântico e festivo.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 36 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Gota Pérola Dourada">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-perola-dourada.webp?v=27" alt="Par de brincos dourados com topo cravejado e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Gota Pérola Dourada</h3>
-              <p class="product-card__desc">Gota cravejada com pérola grande para noites especiais.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Gota%20P%C3%A9rola%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Gota Pérola Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 37 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Disco Pérola Dourada">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-disco-perola-dourada.webp?v=27" alt="Par de brincos dourados com disco cravejado, pérola pequena e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Disco Pérola Dourada</h3>
-              <p class="product-card__desc">Dupla pérola em disco cravejado para um brilho elegante.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Disco%20P%C3%A9rola%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Disco Pérola Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
           <!-- PRODUTO 38 -->
 
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Chama Pérola Dourada">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Pendente Gota Marrom">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-chama-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de chama cravejada com pérola sobre cartão verde" width="1440" height="1444">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-gota-marrom.webp?v=28" alt="Par de brincos pendentes com asa vermelha de veios claros e gota âmbar emoldurada em metal sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Chama Pérola Dourada</h3>
-              <p class="product-card__desc">Chama cravejada com pérola para um visual marcante e delicado.</p>
+              <h3>Brinco Pendente Gota Marrom</h3>
+              <p class="product-card__desc">Pendente vazado com linhas curvas e uma gota âmbar.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Chama%20P%C3%A9rola%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Chama Pérola Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Pendente Gota Marrom">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 39 -->
 
-          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Losango Craquelado Dourado">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Duplo Marrom">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-losango-craquelado-dourado.webp?v=27" alt="Par de brincos dourados em formato de losango com centro craquelado e borda cravejada sobre cartão verde" width="1440" height="1444">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-duplo-marrom.webp?v=28" alt="Par de brincos com bola bicolor vermelha e metálica no pino e disco marrom pendurado sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Losango Craquelado Dourado</h3>
-              <p class="product-card__desc">Losango craquelado com borda cravejada para um toque sofisticado.</p>
+              <h3>Brinco Duplo Marrom</h3>
+              <p class="product-card__desc">Pino esférico bicolor com disco marrom pendente.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Losango%20Craquelado%20Dourado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Losango Craquelado Dourado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Duplo Marrom">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 40 -->
 
-          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Pérola Preta">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Botão Marrom">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-preta.webp?v=27" alt="Par de brincos cúpula em tom pérola preta sobre cartão verde" width="1440" height="1444">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-botao-marrom.webp?v=28" alt="Par de brincos botão ovais em tom marrom brilhante com contorno metálico sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Cúpula Pérola Preta</h3>
-              <p class="product-card__desc">Cúpula preta de pérola para um contraste elegante e marcante.</p>
+              <h3>Brinco Botão Marrom</h3>
+              <p class="product-card__desc">Botão oval de superfície lisa e acabamento brilhante.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20C%C3%BApula%20P%C3%A9rola%20Preta%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Cúpula Pérola Preta" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Botão Marrom">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 41 -->
-
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Perolada Âmbar">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-ambar.webp?v=27" alt="Par de brincos cúpula em tom pérola âmbar sobre cartão verde" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Cúpula Perolada Âmbar</h3>
-              <p class="product-card__desc">Cúpula perolada em tom âmbar, com reflexo suave.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 42 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Pérola Creme">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-creme.webp?v=27" alt="Par de brincos cúpula em tom pérola creme sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Cúpula Pérola Creme</h3>
-              <p class="product-card__desc">Cúpula creme de pérola para um toque suave e elegante.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20C%C3%BApula%20P%C3%A9rola%20Creme%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Cúpula Pérola Creme" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 43 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="vermelho" data-product="Brinco Presente Vermelho">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-presente-vermelho.webp?v=27" alt="Par de brincos em formato de presente vermelho com laço sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Presente Vermelho</h3>
-              <p class="product-card__desc">Caixinha de presente vermelha para entrar no clima natalino.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Presente%20Vermelho%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Presente Vermelho" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 44 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Mostarda">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-mostarda.webp?v=27" alt="Par de brincos argola em tons de marrom e mostarda sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Marrom e Mostarda</h3>
-              <p class="product-card__desc">Argola em tons quentes para combinar com looks de outono e festas.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Marrom%20e%20Mostarda%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Marrom e Mostarda" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 45 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Torcida Marrom">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-torcida-marrom.webp?v=27" alt="Par de brincos argola torcida em tom marrom sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Torcida Marrom</h3>
-              <p class="product-card__desc">Argola torcida em tom marrom para um básico elegante.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Torcida%20Marrom%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Torcida Marrom" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 46 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Nó Marrom">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-no-marrom.webp?v=27" alt="Par de brincos em formato de nó em tom marrom sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Nó Marrom</h3>
-              <p class="product-card__desc">Nó marrom com brilho discreto para acompanhar qualquer produção.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20N%C3%B3%20Marrom%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Nó Marrom" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 47 -->
-
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="marrom" data-product="Brinco Argola Pequena Marrom">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-pequena-marrom.webp?v=27" alt="Par de brincos argola pequena em tom marrom sobre cartão verde" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Pequena Marrom</h3>
-              <p class="product-card__desc">Argola pequena marrom para um toque leve e versátil.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 48 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Bege">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-bege.webp?v=27" alt="Par de brincos argola em tons de marrom e bege sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Marrom e Bege</h3>
-              <p class="product-card__desc">Argola em tons de marrom e bege para um visual acolhedor.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Marrom%20e%20Bege%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Marrom e Bege" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 49 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Caramelo">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-caramelo.webp?v=27" alt="Par de brincos argola em tons de marrom e caramelo sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Marrom e Caramelo</h3>
-              <p class="product-card__desc">Argola em tons de marrom e caramelo para um charme discreto.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Marrom%20e%20Caramelo%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Marrom e Caramelo" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 50 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Trançada Marrom">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-trancada-marrom.webp?v=27" alt="Par de brincos argola trançada em tom marrom sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Trançada Marrom</h3>
-              <p class="product-card__desc">Argola trançada marrom para um estilo moderno e fácil de combinar.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Tran%C3%A7ada%20Marrom%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Trançada Marrom" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 51 -->
-
-          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Areia">
-            <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-areia.webp?v=27" alt="Par de brincos argola em tons de marrom e areia sobre cartão verde" width="1440" height="1444">
-            </div>
-            <div class="product-card__body">
-              <h3>Brinco Argola Marrom e Areia</h3>
-              <p class="product-card__desc">Argola em tons de marrom e areia para um visual leve e chic.</p>
-              <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Brinco%20Argola%20Marrom%20e%20Areia%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Brinco Argola Marrom e Areia" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PRODUTO 52 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="marrom" data-product="Brinco Botão Âmbar">
             <div class="product-card__image">
@@ -1038,76 +826,278 @@
               </div>
             </div>
           </article>
+          <!-- PRODUTO 42 -->
 
+          <article class="product-card reveal" data-category="brincos" data-color="branco" data-product="Brinco Flor Branca">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-branca.webp?v=28" alt="Par de brincos em formato de flor com pétalas claras e contorno avermelhado sobre cartão marrom" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Branca</h3>
+              <p class="product-card__desc">Flor de pétalas claras com contorno avermelhado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Branca">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 43 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="branco" data-product="Brinco Botão Branco">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-botao-branco.webp?v=28" alt="Par de brincos botão em formato de flor fechada branca com contorno metálico sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Botão Branco</h3>
+              <p class="product-card__desc">Botão branco em formato de flor fechada.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Botão Branco">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 44 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="preto" data-product="Brinco Flor Preta">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-preta.webp?v=28" alt="Par de brincos em formato de flor preta com pétalas dobradas e contorno claro sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Preta</h3>
+              <p class="product-card__desc">Pétalas dobradas formam uma flor de linhas marcantes.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Preta">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 45 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Flor Marmorizada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-marmorizada-dourada.webp?v=29" alt="Par de brincos em flor de cinco pétalas com efeito marmorizado e centro saliente" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Marmorizada Dourada</h3>
+              <p class="product-card__desc">Flor de cinco pétalas com efeito marmorizado e centro em relevo.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Marmorizada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 46 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Flor Estrelada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-estrelada-dourada.webp?v=29" alt="Par de brincos em flor de cinco pétalas marmorizadas com centro texturizado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Estrelada Dourada</h3>
+              <p class="product-card__desc">Pétalas marmorizadas ao redor de um centro texturizado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 12,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Estrelada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 47 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Losango Pérola Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-losango-perola-dourado.webp?v=27" alt="Par de brincos dourados em formato de losango com centro liso claro e borda cravejada sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Losango Pérola Dourado</h3>
+              <p class="product-card__desc">Losango de centro liso com borda cravejada.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Losango Pérola Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 48 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="vermelho" data-product="Brinco Espiral Vermelho">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-espiral-vermelho.webp?v=28" alt="Par de brincos botão em espiral vermelha com veios metálicos claros sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Espiral Vermelho</h3>
+              <p class="product-card__desc">Espiral vermelha com veios metálicos no acabamento.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Espiral Vermelho">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 49 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Mostarda">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-mostarda.webp?v=27" alt="Par de brincos argola em tons de marrom e mostarda sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Marrom e Mostarda</h3>
+              <p class="product-card__desc">Argola em tons quentes, fácil de combinar com peças neutras.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Marrom e Mostarda">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 50 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Torcida Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-torcida-marrom.webp?v=27" alt="Par de brincos argola torcida em tom marrom sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Torcida Marrom</h3>
+              <p class="product-card__desc">Argola torcida com desenho clássico e acabamento marrom.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Torcida Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 51 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Nó Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-no-marrom.webp?v=27" alt="Par de brincos em formato de nó em tom marrom sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Nó Marrom</h3>
+              <p class="product-card__desc">Linhas arredondadas formam um nó de perfil discreto.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Nó Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 52 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="marrom" data-product="Brinco Argola Pequena Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-pequena-marrom.webp?v=27" alt="Par de brincos argola pequena em tom marrom sobre cartão verde" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Pequena Marrom</h3>
+              <p class="product-card__desc">Argola pequena e leve para acompanhar o dia a dia.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
           <!-- PRODUTO 53 -->
 
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Argola Dupla Prata">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Bege">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-dupla-prata.webp?v=29" alt="Par de argolas redondas com aro duplo entrelaçado" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-bege.webp?v=27" alt="Par de brincos argola em tons de marrom e bege sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Argola Dupla Prata</h3>
-              <p class="product-card__desc">Dois aros entrelaçados em um único desenho.</p>
+              <h3>Brinco Argola Marrom e Bege</h3>
+              <p class="product-card__desc">Marrom e bege se encontram em uma argola de linhas suaves.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Marrom e Bege">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 54 -->
 
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Mini Argola Prata">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Caramelo">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-mini-argola-prata.webp?v=29" alt="Par de mini argolas meia-lua lisas em resina translúcida" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-caramelo.webp?v=27" alt="Par de brincos argola em tons de marrom e caramelo sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Mini Argola Prata</h3>
-              <p class="product-card__desc">Mini argola lisa em formato de meia-lua.</p>
+              <h3>Brinco Argola Marrom e Caramelo</h3>
+              <p class="product-card__desc">Tons de marrom e caramelo em uma argola de desenho delicado.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Marrom e Caramelo">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 55 -->
 
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Argola Meia-Lua">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Trançada Marrom">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-quatro-petalas-prata.webp?v=29" alt="Par de brincos em formato de argola meia-lua larga" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-trancada-marrom.webp?v=27" alt="Par de brincos argola trançada em tom marrom sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Argola Meia-Lua</h3>
-              <p class="product-card__desc">Argola larga de perfil arredondado e acabamento polido.</p>
+              <h3>Brinco Argola Trançada Marrom</h3>
+              <p class="product-card__desc">Trama trançada acrescenta textura à argola marrom.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Trançada Marrom">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 56 -->
 
-          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Pendente Folha Prata">
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Marrom e Areia">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-folha-prata.webp?v=29" alt="Par de brincos pendentes com gancho em formato de folha cravejado e esfera grande pendente" width="1440" height="1444">
-              <span class="badge badge--unavailable">Indisponível</span>
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-marrom-areia.webp?v=27" alt="Par de brincos argola em tons de marrom e areia sobre cartão verde" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Brinco Pendente Folha Prata</h3>
-              <p class="product-card__desc">Folha cravejada com esfera pendente de tamanho marcante.</p>
+              <h3>Brinco Argola Marrom e Areia</h3>
+              <p class="product-card__desc">Marrom e areia compõem uma argola de visual leve.</p>
               <div class="product-card__footer">
-                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
-                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Marrom e Areia">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
           <!-- PRODUTO 57 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="branco" data-product="Brinco Espiral Branco">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-espiral-branco.webp?v=28" alt="Par de brincos botão em espiral branca com veios metálicos sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Espiral Branco</h3>
+              <p class="product-card__desc">Espiral branca com veios metálicos que destacam o desenho.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Espiral Branco">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 58 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="preto" data-product="Brinco Espiral Preto">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-espiral-preto.webp?v=28" alt="Par de brincos botão em espiral preta com veios metálicos sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Espiral Preto</h3>
+              <p class="product-card__desc">Espiral preta com veios metálicos em contraste definido.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Espiral Preto">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 59 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Mini Argola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-mini-argola-dourada.webp?v=29" alt="Par de mini argolas meia-lua em resina translúcida com filete dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Mini Argola Dourada</h3>
+              <p class="product-card__desc">Meia-lua de resina translúcida contornada por um filete dourado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Mini Argola Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 60 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="dourado" data-product="Brinco Argola Fina Dourada">
             <div class="product-card__image">
@@ -1123,8 +1113,763 @@
               </div>
             </div>
           </article>
+          <!-- PRODUTO 61 -->
 
-          <!-- PRODUTO 58 -->
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Gota Ondulada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-ondulada-dourada.webp?v=30" alt="Brinco de gota ondulada dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Gota Ondulada Dourada</h3>
+              <p class="product-card__desc">Gota ondulada de linhas orgânicas e acabamento polido.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Gota Ondulada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 62 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Bola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-bola-dourada.webp?v=30" alt="Brinco em forma de esfera dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Bola Dourada</h3>
+              <p class="product-card__desc">Esferas polidas em um formato compacto.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 13,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Bola Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 63 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Letras com Pérolas Douradas">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-letras-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de letras com pequenas pérolas e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Letras com Pérolas Douradas</h3>
+              <p class="product-card__desc">Letras formadas por pérolas, com pingente em destaque.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Letras com Pérolas Douradas">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 64 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="vermelho" data-product="Brinco Presente Vermelho">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-presente-vermelho.webp?v=27" alt="Par de brincos em formato de presente vermelho com laço sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Presente Vermelho</h3>
+              <p class="product-card__desc">Caixinha de presente com laço, em clima de festa.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Presente Vermelho">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 65 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Flor Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-marrom.webp?v=28" alt="Par de brincos em formato de flor de cinco pétalas marrom com contorno metálico e centro cravejado sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Marrom</h3>
+              <p class="product-card__desc">Flor de cinco pétalas com centro cravejado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 66 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Onda Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-onda-marrom.webp?v=28" alt="Par de brincos em formato ondulado marrom com contorno metálico claro sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Onda Marrom</h3>
+              <p class="product-card__desc">Formato ondulado com contorno brilhante e linhas fluidas.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Onda Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 67 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="marrom" data-product="Brinco Argola Coração Marrom">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-coracao-marrom.webp?v=28" alt="Par de argolas em formato de coração em tom vermelho-escuro com pino metálico sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Coração Marrom</h3>
+              <p class="product-card__desc">Argola em forma de coração com acabamento marrom.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Coração Marrom">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 68 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Flor Grande Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-grande-dourada.webp?v=29" alt="Par de brincos em flor grande de cinco pétalas marmorizadas com centro cravejado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Grande Dourada</h3>
+              <p class="product-card__desc">Flor ampla de cinco pétalas com centro cravejado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Grande Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 69 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Argola Oval Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-oval-dourada.webp?v=29" alt="Par de argolas ovais achatadas em resina translúcida com filete dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Oval Dourada</h3>
+              <p class="product-card__desc">Argola oval achatada de resina translúcida, com filete dourado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Oval Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 70 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Flor Cinco Pétalas Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-cinco-petalas-dourada.webp?v=30" alt="Brinco de flor de cinco pétalas dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Cinco Pétalas Dourada</h3>
+              <p class="product-card__desc">Pétalas em relevo dão volume ao desenho floral.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 14,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Cinco Pétalas Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 71 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="dourado" data-product="Brinco Flor Pérola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de flor com pérola central e bordas cravejadas sobre cartão verde" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Pérola Dourada</h3>
+              <p class="product-card__desc">Flor delicada com pérola central.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 72 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Gota Pérola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-perola-dourada.webp?v=27" alt="Par de brincos dourados com topo cravejado e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Gota Pérola Dourada</h3>
+              <p class="product-card__desc">Gota cravejada que termina em uma pérola de destaque.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Gota Pérola Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 73 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Disco Pérola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-disco-perola-dourada.webp?v=27" alt="Par de brincos dourados com disco cravejado, pérola pequena e pérola grande pendurada sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Disco Pérola Dourada</h3>
+              <p class="product-card__desc">Disco cravejado combinado a duas pérolas.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Disco Pérola Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 74 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Chama Pérola Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-chama-perola-dourada.webp?v=27" alt="Par de brincos dourados em formato de chama cravejada com pérola sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Chama Pérola Dourada</h3>
+              <p class="product-card__desc">Formato de chama com detalhe de pérola central.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Chama Pérola Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 75 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Losango Craquelado Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-losango-craquelado-dourado.webp?v=27" alt="Par de brincos dourados em formato de losango com centro craquelado e borda cravejada sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Losango Craquelado Dourado</h3>
+              <p class="product-card__desc">Losango de superfície craquelada e borda cravejada.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Losango Craquelado Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 76 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Perolada Grande">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-perola-grande.webp?v=28" alt="Par de brincos redondos com cúpula perolada clara e aro metálico sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Cúpula Perolada Grande</h3>
+              <p class="product-card__desc">Cúpula perolada contornada por um aro metálico.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Cúpula Perolada Grande">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 77 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Pérola Bordada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-perola-bordada.webp?v=28" alt="Par de brincos com pérola grande central rodeada de mini pérolas em aro metálico sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Pérola Bordada</h3>
+              <p class="product-card__desc">Pérola central cercada por pequenas pérolas bordadas.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Pérola Bordada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 78 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Espiral Cravejado com Pérola Central">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-prata-brilhante.webp?v=29" alt="Brinco em espiral cravejada com pérola central" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Espiral Cravejado com Pérola Central</h3>
+              <p class="product-card__desc">Linhas em espiral contornam uma pérola central.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Espiral Cravejado com Pérola Central">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 79 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Argola Meia-Lua">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-quatro-petalas-prata.webp?v=29" alt="Par de brincos em formato de argola meia-lua larga" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Meia-Lua</h3>
+              <p class="product-card__desc">Argola larga de perfil arredondado e acabamento polido.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 80 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Botão Cravejado com Pérola Pendente">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-grossa-prata.webp?v=29" alt="Brinco botão cravejado com pérola pendente" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Botão Cravejado com Pérola Pendente</h3>
+              <p class="product-card__desc">Base cravejada com uma pérola redonda pendente.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Botão Cravejado com Pérola Pendente">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 81 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Pendente Meia-Lua Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-meia-lua-prata.webp?v=29" alt="Par de brincos pendentes com meia-lua vazada cravejada de cristais e esfera pendente" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Pendente Meia-Lua Prata</h3>
+              <p class="product-card__desc">Meia-lua vazada e cravejada, finalizada com esfera pendente.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Pendente Meia-Lua Prata">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 82 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Pendente Folha Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-folha-prata.webp?v=29" alt="Par de brincos pendentes com gancho em formato de folha cravejado e esfera grande pendente" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Pendente Folha Prata</h3>
+              <p class="product-card__desc">Folha cravejada com esfera pendente de tamanho marcante.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 83 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Botão Quadrado Cravejado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-canelada-prata.webp?v=29" alt="Brinco botão quadrado com centro texturizado e borda cravejada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Botão Quadrado Cravejado</h3>
+              <p class="product-card__desc">Formato quadrado com centro texturizado e borda cravejada.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Botão Quadrado Cravejado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 84 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Argola Canelada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-botao-quadrado-prata.webp?v=29" alt="Par de brincos em argola curta com frisos verticais" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Canelada</h3>
+              <p class="product-card__desc">Argola curta com frisos verticais em relevo.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Canelada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 85 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Mini Argola Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-mini-argola-prata.webp?v=29" alt="Par de mini argolas meia-lua lisas em resina translúcida" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Mini Argola Prata</h3>
+              <p class="product-card__desc">Mini argola lisa em formato de meia-lua.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 86 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Argola Meia-Lua Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-meia-lua-prata.webp?v=29" alt="Par de argolas meia-lua pequenas em resina translúcida" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Meia-Lua Prata</h3>
+              <p class="product-card__desc">Argola pequena de desenho meia-lua em resina translúcida.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 15,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Meia-Lua Prata">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 87 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Perolada Preta">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-preta.webp?v=27" alt="Par de brincos cúpula em tom pérola preta sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Cúpula Perolada Preta</h3>
+              <p class="product-card__desc">Cúpula perolada preta de acabamento polido.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Cúpula Perolada Preta">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 88 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Perolada Âmbar">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-ambar.webp?v=27" alt="Par de brincos cúpula em tom pérola âmbar sobre cartão verde" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Cúpula Perolada Âmbar</h3>
+              <p class="product-card__desc">Cúpula perolada em tom âmbar, com reflexo suave.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 89 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="perola" data-product="Brinco Cúpula Perolada Creme">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-cupula-perola-creme.webp?v=27" alt="Par de brincos cúpula em tom pérola creme sobre cartão verde" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Cúpula Perolada Creme</h3>
+              <p class="product-card__desc">Cúpula perolada em tom creme, de acabamento discreto.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Cúpula Perolada Creme">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 90 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Flor Cinco Pétalas Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-cinco-petalas-prata.webp?v=29" alt="Par de brincos em flor de cinco pétalas com filete metálico" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Cinco Pétalas Prata</h3>
+              <p class="product-card__desc">Flor de cinco pétalas contornada por um filete metálico.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Cinco Pétalas Prata">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 91 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Flor de Natal Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-de-natal-prata.webp?v=29" alt="Par de brincos em flor de cinco pétalas estilo flor de Natal com filete metálico" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor de Natal Prata</h3>
+              <p class="product-card__desc">Flor inspirada nas festas de fim de ano, com filete metálico.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor de Natal Prata">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 92 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="prata" data-product="Brinco Argola Espiral Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-espiral-prata.webp?v=29" alt="Par de argolas redondas em espiral torcida com brilho metálico" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Espiral Prata</h3>
+              <p class="product-card__desc">Argola redonda com espiral torcida.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Espiral Prata">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 93 -->
+
+          <article class="product-card reveal product-card--unavailable" data-category="brincos" data-color="prata" data-product="Brinco Argola Dupla Prata">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-dupla-prata.webp?v=29" alt="Par de argolas redondas com aro duplo entrelaçado" width="1440" height="1444">
+              <span class="badge badge--unavailable">Indisponível</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Dupla Prata</h3>
+              <p class="product-card__desc">Dois aros entrelaçados em um único desenho.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 94 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Trama X Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-trama-x-dourado.webp?v=30" alt="Brinco com trama em X dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Trama X Dourado</h3>
+              <p class="product-card__desc">Trama cruzada em X com textura geométrica.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Trama X Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 95 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Assimétrico Martelado Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-assimetrico-martelado-dourado.webp?v=30" alt="Brinco de formato irregular com superfície martelada dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Assimétrico Martelado Dourado</h3>
+              <p class="product-card__desc">Superfície martelada em um formato de contorno irregular.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Assimétrico Martelado Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 96 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Argola Tripla Trançada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-tripla-trancada-dourada.webp?v=30" alt="Brinco de três argolas trançadas douradas" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Tripla Trançada Dourada</h3>
+              <p class="product-card__desc">Três argolas trançadas em uma composição volumosa.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Tripla Trançada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 97 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Gota com Esfera Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-com-esfera-dourada.webp?v=30" alt="Brinco de gota vazada com esfera dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Gota com Esfera Dourada</h3>
+              <p class="product-card__desc">Gota vazada com esfera central.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Gota com Esfera Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 98 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Bolha Texturizada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-bolha-texturizada-dourada.webp?v=30" alt="Brinco de disco com relevo de bolhas dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Bolha Texturizada Dourada</h3>
+              <p class="product-card__desc">Disco texturizado com relevo de bolhas.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Bolha Texturizada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 99 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Leque Raiado Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-leque-raiado-dourado.webp?v=30" alt="Brinco de leque raiado dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Leque Raiado Dourado</h3>
+              <p class="product-card__desc">Leque com filetes pontilhados que se abrem em raios.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Leque Raiado Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 100 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Laço Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-laco-dourado.webp?v=30" alt="Brinco em formato de laço dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Laço Dourado</h3>
+              <p class="product-card__desc">Fitas curvas formam um laço de linhas marcantes.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Laço Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 101 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Onda Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-onda-dourada.webp?v=30" alt="Brinco de curva em S dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Onda Dourada</h3>
+              <p class="product-card__desc">Curvas em S com superfície fosca.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Onda Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 102 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Leque Amplo Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-leque-gigante-dourado.webp?v=30" alt="Brinco grande em formato de leque dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Leque Amplo Dourado</h3>
+              <p class="product-card__desc">Leque amplo com nervuras em relevo.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Leque Amplo Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 103 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Argola Dupla Trançada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-argola-dupla-trancada-dourada.webp?v=30" alt="Brinco de argolas duplas trançadas douradas" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Argola Dupla Trançada Dourada</h3>
+              <p class="product-card__desc">Argolas duplas sobrepostas com acabamento trançado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Argola Dupla Trançada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 104 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Pendente com Corda Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-corda-dourado.webp?v=30" alt="Brinco pendente de corda trançada dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Pendente com Corda Dourada</h3>
+              <p class="product-card__desc">Pendente de corda trançada com um pequeno aro superior.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Pendente com Corda Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 105 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Quadrado Texturizado Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-quadrado-texturizado-dourado.webp?v=30" alt="Brinco quadrado texturizado dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Quadrado Texturizado Dourado</h3>
+              <p class="product-card__desc">Quadrados texturizados com desenho de treliça.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Quadrado Texturizado Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 106 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Redemoinho Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-redemoinho-dourado.webp?v=30" alt="Brinco em formato de redemoinho dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Redemoinho Dourado</h3>
+              <p class="product-card__desc">Linhas curvas formam um redemoinho em relevo.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Redemoinho Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 107 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Flor Pintada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-flor-pintada-dourada.webp?v=30" alt="Brinco de flor de cinco pétalas com borda dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Flor Pintada Dourada</h3>
+              <p class="product-card__desc">Flor de cinco pétalas com borda metálica e pintura decorativa.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Flor Pintada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 108 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Brinco Gota Vazada Dourada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-gota-vazada-dourada.webp?v=30" alt="Brinco de gota vazada dourada" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Gota Vazada Dourada</h3>
+              <p class="product-card__desc">Gota vazada com desenho de chama e superfície fosca.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Gota Vazada Dourada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 109 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="dourado" data-product="Kit com 2 Pares de Brincos de Barra com Cristal Dourado">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-barra-cristal-dourado-2-pares.webp?v=30" alt="Dois pares de brincos de barra com cristal chanfrado e acabamento dourado" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Kit com 2 Pares de Brincos de Barra com Cristal Dourado</h3>
+              <p class="product-card__desc">Dois pares de brincos com barras de cristal facetado.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Kit com 2 Pares de Brincos de Barra com Cristal Dourado">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 110 -->
+
+          <article class="product-card reveal" data-category="brincos" data-color="verde" data-product="Brinco Pendente com Pedra Verde Acinzentada">
+            <div class="product-card__image">
+              <img loading="lazy" decoding="async" src="assets/img/brinco-pendente-pedra-verde-acinzentada.webp?v=30" alt="Brincos pendentes com pedra verde acinzentada e moldura metálica" width="1440" height="1444">
+            </div>
+            <div class="product-card__body">
+              <h3>Brinco Pendente com Pedra Verde Acinzentada</h3>
+              <p class="product-card__desc">Pedra marmorizada verde acinzentada em moldura metálica.</p>
+              <div class="product-card__footer">
+                <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 16,90</span></p>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Brinco Pendente com Pedra Verde Acinzentada">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUTO 111 -->
 
           <article class="product-card reveal" data-category="conjuntos" data-product="Conjunto Curvas Douradas">
             <div class="product-card__image">
@@ -1132,32 +1877,30 @@
             </div>
             <div class="product-card__body">
               <h3>Conjunto Curvas Douradas</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <p class="product-card__desc">Brincos, anel e pulseira com linhas curvas coordenadas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 39,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Conjunto%20Curvas%20Douradas%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Conjunto Curvas Douradas" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Conjunto Curvas Douradas">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
+          <!-- PRODUTO 112 -->
 
-          <!-- PRODUTO 59 -->
-
-          <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Estrela Verde">
+          <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Folhas Verdes">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/conjunto-estrela-verde.webp?v=13" alt="Conjunto verde em formato de estrela com brincos, anel e pulseira sobre tecido vermelho" width="2880" height="2700">
+              <img loading="lazy" decoding="async" src="assets/img/conjunto-estrela-verde.webp?v=13" alt="Conjunto de brincos, anel e pulseira com folhas verdes." width="2880" height="2700">
               <span class="badge badge--unavailable">Indisponível</span>
             </div>
             <div class="product-card__body">
-              <h3>Conjunto Estrela Verde</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <h3>Conjunto Folhas Verdes</h3>
+              <p class="product-card__desc">Brincos, anel e pulseira com folhas em relevo.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 54,90</span></p>
                 <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 60 -->
+          <!-- PRODUTO 113 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Folhas Vermelhas">
             <div class="product-card__image">
@@ -1173,25 +1916,23 @@
               </div>
             </div>
           </article>
+          <!-- PRODUTO 114 -->
 
-          <!-- PRODUTO 61 -->
-
-          <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Estrela Dourada">
+          <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Folhas Douradas">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/conjunto-estrela-dourada.webp?v=13" alt="Conjunto dourado em formato de estrela com brincos, anel e pulseira sobre tecido vermelho" width="2880" height="2700">
+              <img loading="lazy" decoding="async" src="assets/img/conjunto-estrela-dourada.webp?v=13" alt="Conjunto de brincos, anel e pulseira com folhas douradas." width="2880" height="2700">
               <span class="badge badge--unavailable">Indisponível</span>
             </div>
             <div class="product-card__body">
-              <h3>Conjunto Estrela Dourada</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <h3>Conjunto Folhas Douradas</h3>
+              <p class="product-card__desc">Peças combinadas em um desenho de folhas com linhas orgânicas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 54,90</span></p>
                 <button class="btn btn--unavailable btn--card" type="button" disabled>Indisponível</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 62 -->
+          <!-- PRODUTO 115 -->
 
           <article class="product-card reveal product-card--unavailable" data-category="conjuntos" data-product="Conjunto Folhas Brancas">
             <div class="product-card__image">
@@ -1207,8 +1948,7 @@
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 63 -->
+          <!-- PRODUTO 116 -->
 
           <article class="product-card reveal" data-category="conjuntos" data-product="Conjunto Pérola Barroca Âmbar">
             <div class="product-card__image">
@@ -1216,15 +1956,14 @@
             </div>
             <div class="product-card__body">
               <h3>Conjunto Pérola Barroca Âmbar</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <p class="product-card__desc">Pérola barroca como detalhe central dos brincos e do anel.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 59,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Conjunto%20P%C3%A9rola%20Barroca%20%C3%82mbar%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Conjunto Pérola Barroca Âmbar" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Conjunto Pérola Barroca Âmbar">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 64 -->
+          <!-- PRODUTO 117 -->
 
           <article class="product-card reveal" data-category="conjuntos" data-product="Conjunto Pérola Barroca Verde">
             <div class="product-card__image">
@@ -1232,15 +1971,14 @@
             </div>
             <div class="product-card__body">
               <h3>Conjunto Pérola Barroca Verde</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <p class="product-card__desc">Brincos, anel e pulseira coordenados pelo detalhe de pérola barroca.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 59,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Conjunto%20P%C3%A9rola%20Barroca%20Verde%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Conjunto Pérola Barroca Verde" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Conjunto Pérola Barroca Verde">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 65 -->
+          <!-- PRODUTO 118 -->
 
           <article class="product-card reveal" data-category="conjuntos" data-product="Conjunto Pérola Barroca Vermelha">
             <div class="product-card__image">
@@ -1248,15 +1986,14 @@
             </div>
             <div class="product-card__body">
               <h3>Conjunto Pérola Barroca Vermelha</h3>
-              <p class="product-card__desc">Par de brincos, anel e pulseira.</p>
+              <p class="product-card__desc">Três peças combinadas com pérola barroca em destaque.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 59,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Conjunto%20P%C3%A9rola%20Barroca%20Vermelha%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Conjunto Pérola Barroca Vermelha" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Conjunto Pérola Barroca Vermelha">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 66 -->
+          <!-- PRODUTO 119 -->
 
           <article class="product-card reveal" data-category="conjuntos" data-product="Conjunto Gota Dourada">
             <div class="product-card__image">
@@ -1264,15 +2001,14 @@
             </div>
             <div class="product-card__body">
               <h3>Conjunto Gota Dourada</h3>
-              <p class="product-card__desc">Par de brincos, anel, pulseira e colar.</p>
+              <p class="product-card__desc">Quatro peças com formato de gota: brincos, anel, pulseira e colar.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 64,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Conjunto%20Gota%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Conjunto Gota Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Conjunto Gota Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 67 -->
+          <!-- PRODUTO 120 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Aura Dourada">
             <div class="product-card__image">
@@ -1280,31 +2016,29 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Aura Dourada</h3>
-              <p class="product-card__desc">Linha fina que brilha sem exageros e combina com qualquer look.</p>
+              <p class="product-card__desc">Aro fino de desenho simples, fácil de combinar com outros acessórios.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Aura%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Aura Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Aura Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
+          <!-- PRODUTO 121 -->
 
-          <!-- PRODUTO 68 -->
-
-          <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Folha Dourada">
+          <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Aro Liso Dourado">
             <div class="product-card__image">
-              <img loading="lazy" decoding="async" src="assets/img/pulseira-folha-dourada.webp?v=26" alt="Pulseira fina dourada com textura de folhas" width="1440" height="1444">
+              <img loading="lazy" decoding="async" src="assets/img/pulseira-folha-dourada.webp?v=26" alt="Pulseira dourada fina de aro liso" width="1440" height="1444">
             </div>
             <div class="product-card__body">
-              <h3>Pulseira Folha Dourada</h3>
-              <p class="product-card__desc">Pequenas folhas douradas que trazem leveza e charme ao pulso.</p>
+              <h3>Pulseira Aro Liso Dourado</h3>
+              <p class="product-card__desc">Aro fino de linhas simples e acabamento polido.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Folha%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Folha Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Aro Liso Dourado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 69 -->
+          <!-- PRODUTO 122 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Trama Dourada">
             <div class="product-card__image">
@@ -1312,15 +2046,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Trama Dourada</h3>
-              <p class="product-card__desc">Textura geométrica discreta para um brilho cheio de personalidade.</p>
+              <p class="product-card__desc">Textura geométrica discreta ao longo do aro.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Trama%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Trama Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Trama Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 70 -->
+          <!-- PRODUTO 123 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Cintilante">
             <div class="product-card__image">
@@ -1328,15 +2061,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Cintilante</h3>
-              <p class="product-card__desc">Pontos de luz que acompanham cada gesto com delicadeza.</p>
+              <p class="product-card__desc">Detalhes luminosos distribuídos pela peça.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Cintilante%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Cintilante" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Cintilante">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 71 -->
+          <!-- PRODUTO 124 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Corrente Dourada">
             <div class="product-card__image">
@@ -1344,15 +2076,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Corrente Dourada</h3>
-              <p class="product-card__desc">Elos marcantes para compor produções com atitude e brilho.</p>
+              <p class="product-card__desc">Elos marcantes compõem uma pulseira de linhas clássicas.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Corrente%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Corrente Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Corrente Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 72 -->
+          <!-- PRODUTO 125 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Brilho Texturizado">
             <div class="product-card__image">
@@ -1360,15 +2091,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Brilho Texturizado</h3>
-              <p class="product-card__desc">Acabamento martelado que reflete a luz de um jeito único.</p>
+              <p class="product-card__desc">O acabamento martelado cria uma textura irregular.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Brilho%20Texturizado%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Brilho Texturizado" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Brilho Texturizado">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 73 -->
+          <!-- PRODUTO 126 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Duplo Encanto">
             <div class="product-card__image">
@@ -1376,15 +2106,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Duplo Encanto</h3>
-              <p class="product-card__desc">Duas camadas de brilho para um toque ainda mais especial.</p>
+              <p class="product-card__desc">Duas camadas dão mais volume à pulseira.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Duplo%20Encanto%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Duplo Encanto" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Duplo Encanto">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
-
-          <!-- PRODUTO 74 -->
+          <!-- PRODUTO 127 -->
 
           <article class="product-card reveal" data-category="pulseiras" data-product="Pulseira Onda Dourada">
             <div class="product-card__image">
@@ -1392,13 +2121,14 @@
             </div>
             <div class="product-card__body">
               <h3>Pulseira Onda Dourada</h3>
-              <p class="product-card__desc">Curvas suaves e detalhes luminosos de um acabamento encantador.</p>
+              <p class="product-card__desc">Curvas suaves compõem o desenho desta pulseira.</p>
               <div class="product-card__footer">
                 <p class="product-card__price"><span class="product-card__price-label">Valor</span><span class="product-card__price-value"><small>R$</small> 9,90</span></p>
-                <a class="btn btn-gold btn--card whatsapp-link" href="https://api.whatsapp.com/send/?phone=558399240346&text=Ol%C3%A1!%20Tenho%20interesse%20na%20pe%C3%A7a%20Pulseira%20Onda%20Dourada%20da%20cole%C3%A7%C3%A3o%20de%20Natal!&type=phone_number&app_absent=0&utm_source=ig" data-product="Pulseira Onda Dourada" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+                <button class="btn btn-gold btn--card cart-add-button" type="button" data-product="Pulseira Onda Dourada">Adicionar ao carrinho</button>
               </div>
             </div>
           </article>
+
         </div>
 
         <div class="catalog__pagination reveal" id="catalog-pagination" hidden>
@@ -1498,6 +2228,29 @@
     </section>
   </main>
 
+  <!-- Carrinho em janela modal: o pedido só é enviado pelo WhatsApp, sem reservar as peças. -->
+  <div class="cart-overlay" id="cart-overlay" hidden>
+    <section class="cart-dialog" id="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-describedby="cart-description" tabindex="-1">
+      <button class="cart-dialog__close" type="button" data-cart-close aria-label="Fechar carrinho">&times;</button>
+      <p class="eyebrow">Seu pedido</p>
+      <h2 id="cart-title">Meu carrinho</h2>
+      <p class="cart-dialog__description" id="cart-description">Confira as peças que você separou e o valor total.</p>
+      <p class="cart-empty" id="cart-empty">Seu carrinho está vazio. Adicione suas peças favoritas pelo catálogo.</p>
+      <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+      <div class="cart-total"><span>Total do pedido</span><strong id="cart-total">R$ 0,00</strong></div>
+      <div class="cart-order-info" aria-label="Informações de pagamento e entrega">
+        <div class="cart-order-info__row"><strong>Pagamento</strong><span>PIX, dinheiro ou cartão</span></div>
+        <div class="cart-order-info__row"><strong>Entrega</strong><span>Em toda Campina Grande</span></div>
+        <p>Consulte condições de parcelamento e taxas de entrega.</p>
+      </div>
+      <p class="cart-dialog__note">Enviar o pedido não reserva nem altera a disponibilidade das peças. A confirmação é feita pelo WhatsApp.</p>
+      <div class="cart-dialog__actions">
+        <button class="btn cart-clear" id="cart-clear" type="button" disabled>Limpar carrinho</button>
+        <button class="btn btn-gold cart-checkout" id="cart-checkout" type="button" disabled>Finalizar compra pelo WhatsApp</button>
+      </div>
+    </section>
+  </div>
+
   <!-- ================================================================
        RODAPÉ
        ================================================================ -->
@@ -1552,11 +2305,16 @@
     </div>
   </footer>
 
+  <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carrinho, 0 produtos" aria-haspopup="dialog" aria-controls="cart-dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+    <span class="cart-trigger__count" id="cart-count" aria-hidden="true">0</span>
+  </button>
+
   <!-- Botão flutuante do WhatsApp (somente ícone) -->
   <a class="whatsapp-float" href="https://api.whatsapp.com/send/?phone=558399240346&text&type=phone_number&app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" aria-label="Falar com a Perrengue Chic no WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.5 2 2.13 6.37 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.26-1.38a9.9 9.9 0 0 0 4.78 1.22h.01c5.54 0 10.04-4.5 10.04-10.04 0-2.68-1.04-5.2-2.93-7.09A9.94 9.94 0 0 0 12.04 2Zm0 18.31h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.84-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.37c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.81c0 4.53-3.68 8.22-8.19 8.22Zm4.5-6.15c-.25-.13-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.3-.02-.42-.06-.13-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.13.16 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.52.6.19 1.15.17 1.58.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.46-.28Z"/></svg>
   </a>
 
-  <script src="js/main.js?v=26"></script>
+  <script src="js/main.js?v=31"></script>
 </body>
 </html>

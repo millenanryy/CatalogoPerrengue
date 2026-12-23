@@ -398,10 +398,13 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ------------------------------------------------------------------------
      ORDEM DO CATÁLOGO (automática, recalculada a cada renderização)
      Dentro de cada categoria, os produtos disponíveis vêm primeiro, por
-     preço crescente; os indisponíveis (classe product-card--unavailable)
-     vão para o fim da fila, mesmo que sejam mais baratos — entre eles,
-     também vale o preço crescente. Basta marcar a peça como indisponível
-     que ela vai para o final, sem mover o card na mão.
+     preço crescente; os indisponíveis vão para o fim da fila, mesmo que
+     sejam mais baratos — entre eles, também vale o preço crescente.
+     Basta marcar a peça como indisponível (classe
+     product-card--unavailable, badge ou botão de indisponível — ver
+     isUnavailableCard) que ela vai para o final, sem mover o card na mão.
+     O HTML já está publicado nessa ordem; esta rotina mantém a regra
+     para marcações futuras e recalcula tudo a cada renderização.
      Na aba "Todos" a ordem das categorias (a das abas) é mantida: cada
      grupo de categoria segue a mesma regra. Como os filtros (inclusive
      os de cor) só retiram itens dessa ordem, eles herdam a regra.
@@ -431,13 +434,20 @@ document.addEventListener('DOMContentLoaded', function () {
     return Number.isFinite(price) ? price : Infinity;
   }
 
+  // Peça indisponível: qualquer um dos três sinais abaixo já basta —
+  // assim, marcar só o badge (ou só o botão) também manda a peça p/ o fim.
+  function isUnavailableCard(card) {
+    return card.classList.contains('product-card--unavailable') ||
+      card.querySelector('.badge--unavailable, .btn--unavailable') !== null;
+  }
+
   function compareCards(cardA, cardB) {
     const categoryA = categoryOrder.indexOf(cardA.dataset.category);
     const categoryB = categoryOrder.indexOf(cardB.dataset.category);
     if (categoryA !== categoryB) return categoryA - categoryB;
 
-    const unavailableA = cardA.classList.contains('product-card--unavailable') ? 1 : 0;
-    const unavailableB = cardB.classList.contains('product-card--unavailable') ? 1 : 0;
+    const unavailableA = isUnavailableCard(cardA) ? 1 : 0;
+    const unavailableB = isUnavailableCard(cardB) ? 1 : 0;
     if (unavailableA !== unavailableB) return unavailableA - unavailableB;
 
     const priceA = getCardPrice(cardA);
@@ -724,7 +734,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const cartProducts = new Map();
 
   cards.forEach(function (card) {
-    if (card.classList.contains('product-card--unavailable')) return;
+    if (isUnavailableCard(card)) return;
     const priceElement = card.querySelector('.product-card__price-value');
     if (!priceElement || !card.dataset.product) return;
     const priceText = priceElement.textContent.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');

@@ -361,7 +361,9 @@ document.addEventListener('DOMContentLoaded', function () {
      Cada card define sua categoria em data-category. Cada categoria mostra
      quatro peças por vez em telas menores que 1024px e seis no desktop;
      quando há mais, a navegação de páginas aparece no fim da seção,
-     acima dos botões de categoria.
+     acima dos botões de categoria. A ordem é automática (ver
+     orderCardsInCatalog): disponíveis por preço crescente, indisponíveis
+     no fim de cada categoria.
      ------------------------------------------------------------------------ */
   function getPageSize() {
     if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) return 6;
@@ -392,6 +394,75 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentFilter = 'todos';
   let currentColor = 'todos';
   let currentPage = 1;
+
+  /* ------------------------------------------------------------------------
+     ORDEM DO CATÁLOGO (automática, recalculada a cada renderização)
+     Dentro de cada categoria, os produtos disponíveis vêm primeiro, por
+     preço crescente; os indisponíveis (classe product-card--unavailable)
+     vão para o fim da fila, mesmo que sejam mais baratos — entre eles,
+     também vale o preço crescente. Basta marcar a peça como indisponível
+     que ela vai para o final, sem mover o card na mão.
+     Na aba "Todos" a ordem das categorias (a das abas) é mantida: cada
+     grupo de categoria segue a mesma regra. Como os filtros (inclusive
+     os de cor) só retiram itens dessa ordem, eles herdam a regra.
+     Em caso de empate de preço, vale a ordem original do HTML.
+     ------------------------------------------------------------------------ */
+  const categoryOrder = [];
+  tabs.forEach(function (tab) {
+    const filter = tab.dataset.filter;
+    if (filter && filter !== 'todos' && categoryOrder.indexOf(filter) === -1) {
+      categoryOrder.push(filter);
+    }
+  });
+  // Categoria sem aba entra no fim, na ordem em que aparece no HTML.
+  cards.forEach(function (card) {
+    const category = card.dataset.category;
+    if (category && categoryOrder.indexOf(category) === -1) categoryOrder.push(category);
+  });
+
+  const cardOriginalOrder = new Map();
+  cards.forEach(function (card, index) { cardOriginalOrder.set(card, index); });
+
+  function getCardPrice(card) {
+    const priceElement = card.querySelector('.product-card__price-value');
+    if (!priceElement) return Infinity;
+    const priceText = priceElement.textContent.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+    const price = Number(priceText);
+    return Number.isFinite(price) ? price : Infinity;
+  }
+
+  function compareCards(cardA, cardB) {
+    const categoryA = categoryOrder.indexOf(cardA.dataset.category);
+    const categoryB = categoryOrder.indexOf(cardB.dataset.category);
+    if (categoryA !== categoryB) return categoryA - categoryB;
+
+    const unavailableA = cardA.classList.contains('product-card--unavailable') ? 1 : 0;
+    const unavailableB = cardB.classList.contains('product-card--unavailable') ? 1 : 0;
+    if (unavailableA !== unavailableB) return unavailableA - unavailableB;
+
+    const priceA = getCardPrice(cardA);
+    const priceB = getCardPrice(cardB);
+    if (priceA !== priceB) return priceA - priceB;
+
+    return (cardOriginalOrder.get(cardA) || 0) - (cardOriginalOrder.get(cardB) || 0);
+  }
+
+  // Reordena a lista e o DOM: a grade exibe os cards na ordem do documento,
+  // então só filtrar a lista não bastaria para mudar a ordem na tela.
+  function orderCardsInCatalog() {
+    const orderedCards = cards.slice().sort(compareCards);
+
+    cards.length = 0;
+    orderedCards.forEach(function (card) { cards.push(card); });
+
+    if (!grid) return;
+    const domCards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
+    const alreadyOrdered = domCards.length === orderedCards.length && domCards.every(function (card, index) {
+      return card === orderedCards[index];
+    });
+    if (alreadyOrdered) return;
+    orderedCards.forEach(function (card) { grid.appendChild(card); });
+  }
 
   function getMatchingCards(filter, color) {
     return cards.filter(function (card) {
@@ -493,6 +564,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderCatalog(filter, page) {
+    // Recalcula a ordem (disponibilidade e preço atuais dos cards) antes
+    // de filtrar: é isto que manda a peça recém-indisponibilizada p/ o fim.
+    orderCardsInCatalog();
     const matchingCards = getMatchingCards(filter, currentColor);
     const pageSize = getPageSize();
     const totalPages = Math.max(1, Math.ceil(matchingCards.length / pageSize));
